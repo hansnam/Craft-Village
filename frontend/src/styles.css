@@ -2508,25 +2508,8 @@ html.reveal-ready [data-reveal="banner-mask"].is-visible .join-banner__cta {
    CUSTOM CURSOR ("Chấm Son & Vòng Tơ")
    ========================================================================== */
 
-html.custom-cursor-active,
-html.custom-cursor-active a,
-html.custom-cursor-active button {
-  cursor: none;
-}
-
-html.custom-cursor-active input,
-html.custom-cursor-active textarea,
-html.custom-cursor-active select {
-  cursor: text;
-}
-
 .craft-cursor {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 220ms ease;
+  display: none !important;
 }
 
 .craft-cursor.is-visible {

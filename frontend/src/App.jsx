@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
-import CustomCursor from "./components/CustomCursor.jsx";
 import AuthModal from "./components/AuthModal.jsx";
 import GlobalPageLoader from "./components/GlobalPageLoader.jsx";
 import { warmHeroBannerAssets } from "./components/HeroBanner.jsx";
@@ -20,7 +19,6 @@ import QuickContact from "./components/QuickContact.jsx";
 import VillageNotFound from "./components/village/VillageNotFound.jsx";
 import TactileOrganicGrain from "./components/effects/TactileOrganicGrain.jsx";
 import useSilkParallax from "./hooks/useSilkParallax.js";
-import useMagnetic from "./hooks/useMagnetic.js";
 
 function RouteScrollManager() {
   const { pathname, hash } = useLocation();
@@ -95,9 +93,9 @@ function RouteTransition({ children }) {
 
 export default function App() {
   useSilkParallax();
-  useMagnetic();
 
   useEffect(() => {
+    document.documentElement.classList.remove("custom-cursor-active");
     warmHeroBannerAssets();
   }, []);
 
@@ -106,7 +104,6 @@ export default function App() {
       <TactileOrganicGrain />
       <GlobalPageLoader />
       <RouteScrollManager />
-      <CustomCursor />
       <Header />
       <main className="page__main">
         <RouteTransition>
